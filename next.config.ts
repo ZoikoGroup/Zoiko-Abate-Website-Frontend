@@ -1,12 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: "export",
+  images: { unoptimized: true },
   experimental: {
     agentFeedback: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
@@ -15,6 +14,8 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // REMOVED for static hosting: cacheComponents and partialPrefetching.
+  // They rely on a Next.js server, which a static export does not have.
 };
 
 export default nextConfig;
